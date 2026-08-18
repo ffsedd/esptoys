@@ -1,0 +1,11 @@
+# Arduino generated files
+compile_commands.json
+
+# Local secrets
+wifi_secrets.h
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
