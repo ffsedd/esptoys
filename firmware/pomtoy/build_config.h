@@ -29,7 +29,7 @@ constexpr uint32_t BUTTON_DEBOUNCE_MS = 100;
 
 // TICKER -----------------------------------------
 constexpr uint16_t TICK_FREQUENCY_HZ = 1000;
-constexpr uint16_t TICK_DURATION_MS = 15;
+constexpr uint16_t TICK_DURATION_MS = 12;
 constexpr uint32_t TICK_INTERVAL_MS = 1000;
 
 // SOUND -----------------------------------------
