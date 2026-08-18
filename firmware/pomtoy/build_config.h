@@ -2,19 +2,14 @@
 
 #include <Arduino.h>
 
-// DEVICE
-
+// DEVICE -----------------------------------------
 constexpr char DEVICE_ID[] = "POMTOY";
 
-// TIMER
+// TIMER -----------------------------------------
+constexpr uint32_t WORK_DURATION_MS = 15 * 60 * 1000;
+constexpr uint32_t BREAK_DURATION_MS = 5 * 60 * 1000;
 
-// constexpr uint32_t WORK_DURATION_MS = 1 * 60 * 1000;
-// constexpr uint32_t BREAK_DURATION_MS = 1 * 60 * 1000;
-constexpr uint32_t WORK_DURATION_MS = 1 * 10 * 1000;
-constexpr uint32_t BREAK_DURATION_MS = 1 * 10 * 1000;
-
-// PINS
-
+// PINS -----------------------------------------
 constexpr uint8_t MATRIX_DIN_PIN = 10;
 constexpr uint8_t MATRIX_CLK_PIN = 8;
 constexpr uint8_t MATRIX_CS_PIN = 9;
@@ -26,20 +21,18 @@ constexpr uint8_t BUZZER_PIN = 1;
 constexpr uint8_t RED_LED_PIN = 5;
 constexpr uint8_t GREEN_LED_PIN = 6;
 
-// SERIAL
-
+// SERIAL -----------------------------------------
 constexpr uint32_t BAUDRATE = 115200;
 
-// BUTTON
-
+// BUTTON -----------------------------------------
 constexpr uint32_t BUTTON_DEBOUNCE_MS = 100;
 
-// TICKER
+// TICKER -----------------------------------------
 constexpr uint16_t TICK_FREQUENCY_HZ = 1000;
 constexpr uint16_t TICK_DURATION_MS = 15;
 constexpr uint32_t TICK_INTERVAL_MS = 1000;
 
-// SOUND
+// SOUND -----------------------------------------
 constexpr uint16_t E4_HZ = 329;
 constexpr uint16_t F4_HZ = 349;
 constexpr uint16_t G4_HZ = 392;
