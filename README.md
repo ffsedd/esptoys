@@ -1,4 +1,3 @@
-````text
 # ESPtoys
 
 Small ESP32-based hardware projects and experiments.
@@ -104,9 +103,3 @@ Typical components include:
 * Small displays
 * Serial peripherals
 
-## License
-
-Choose a license before publishing the repository.
-
-```
-```

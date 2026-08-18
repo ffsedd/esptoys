@@ -1,11 +1,3 @@
-The UI is interpreting the outer fence. I cannot force this chat to display arbitrary Markdown source as visually unformatted text.
-
-For a **literal `README.md` file**, the correct solution is to generate the file rather than display it inline. The file-generation tool is currently unavailable in this conversation, so I can't provide a working download link right now.
-
-A reliable local workaround:
-
-````bash
-cat > README.md <<'EOF'
 # PomToy
 
 A simple hardware Pomodoro timer based on ESP32-C3.
@@ -141,17 +133,3 @@ The firmware is split into small modules:
 * `pomtoy.ino` — application orchestration
 
 ## License
-
-Choose a license before publishing the repository.
-EOF
-
-````
-
-Then:
-
-```bash
-git add README.md
-git commit -m "Add project README"
-````
-
-This produces the **actual raw Markdown file** directly in your repository, without relying on the chat renderer.
