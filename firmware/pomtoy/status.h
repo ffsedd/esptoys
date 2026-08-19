@@ -1,8 +1,10 @@
 #pragma once
 
-#include <Arduino.h>
+#include <stdint.h>
 
 #include "pomodoro.h"
+
+void status_init();
 
 void print_status(
     const TimerState &state,

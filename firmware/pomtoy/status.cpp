@@ -79,13 +79,17 @@ void print_status(
             sizeof(elapsed));
     }
 
+    const float cpu_temperature =
+        temperatureRead();
+
     Serial.printf(
         "%02lu:%02lu:%02lu  "
         "POMO=%u  "
         "PHASE=%-5s  "
         "REMAIN=%s  "
         "ELAPSED=%s  "
-        "BTN=%d\n",
+        "BTN=%d  "
+        "CPU=%.1fC\n",
         static_cast<unsigned long>(
             (now_ms / 3600000UL) % 24),
         static_cast<unsigned long>(
@@ -97,5 +101,6 @@ void print_status(
         phase_name(state.phase),
         remaining,
         elapsed,
-        button_pressed ? 1 : 0);
+        button_pressed ? 1 : 0,
+        cpu_temperature);
 }

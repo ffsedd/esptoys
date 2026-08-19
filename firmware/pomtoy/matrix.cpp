@@ -144,7 +144,7 @@ void matrix_init()
 
     write_register(
         REG_INTENSITY,
-        0x04);
+        MATRIX_INTENSITY);
 
     clear_matrix();
 }

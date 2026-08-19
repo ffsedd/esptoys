@@ -7,6 +7,7 @@
 #include "sound.h"
 #include "status.h"
 #include "ticker.h"
+#include "sysinfo.h"
 
 namespace
 {
@@ -65,19 +66,11 @@ namespace
 
     void update_leds()
     {
-        const bool work =
-            app.timer.phase == Phase::Work;
+        const bool work = app.timer.phase == Phase::Work;
+        const bool break_phase = app.timer.phase == Phase::Break;
 
-        const bool break_phase =
-            app.timer.phase == Phase::Break;
-
-        digitalWrite(
-            RED_LED_PIN,
-            work ? HIGH : LOW);
-
-        digitalWrite(
-            GREEN_LED_PIN,
-            break_phase ? HIGH : LOW);
+        digitalWrite(RED_LED_PIN, work ? HIGH : LOW);
+        digitalWrite(GREEN_LED_PIN, break_phase ? HIGH : LOW);
     }
 
     void handle_event(
@@ -178,35 +171,19 @@ void setup()
 {
     Serial.begin(BAUDRATE);
 
-    pinMode(
-        BUTTON_PIN,
-        INPUT_PULLUP);
+    setCpuFrequencyMhz(CPU_FREQ_MHZ);
+    delay(300);
 
-    pinMode(
-        RED_LED_PIN,
-        OUTPUT);
+    pinMode(BUTTON_PIN, INPUT_PULLUP);
+    pinMode(RED_LED_PIN, OUTPUT);
+    pinMode(GREEN_LED_PIN, OUTPUT);
+    pinMode(BUZZER_PIN, OUTPUT);
 
-    pinMode(
-        GREEN_LED_PIN,
-        OUTPUT);
-
-    pinMode(
-        BUZZER_PIN,
-        OUTPUT);
-
-    digitalWrite(
-        RED_LED_PIN,
-        LOW);
-
-    digitalWrite(
-        GREEN_LED_PIN,
-        LOW);
+    digitalWrite(RED_LED_PIN, LOW);
+    digitalWrite(GREEN_LED_PIN, LOW);
 
     matrix_init();
-
-    matrix_show(
-        app.completed_pomodoros,
-        0);
+    matrix_show(app.completed_pomodoros, 0);
 
     Serial.println();
     Serial.println("Pomodoro");
@@ -218,14 +195,24 @@ void setup()
     Serial.print(BUTTON_DEBOUNCE_MS);
     Serial.println(" ms");
 
-    Serial.println("Ready");
-
+    Serial.println("------------------- System Ready -------------------");
     play_welcome_tune();
 }
+
+// Add a tracker near your other timing variables
+uint32_t boot_sysinfo_ms = 0;
+bool sysinfo_printed = false;
 
 void loop()
 {
     const uint32_t now_ms = millis();
+
+    // Wait for serial - Run once after 8 seconds without blocking boot
+    if (!sysinfo_printed && now_ms >= 8000)
+    {
+        sysinfo_printed = true;
+        print_sysinfo();
+    }
 
     handle_event(
         read_event(now_ms),
@@ -254,4 +241,6 @@ void loop()
             app.button.stable_pressed,
             app.completed_pomodoros);
     }
+
+    delay(1); // a little power saving? no effect at 20MHz?
 }
