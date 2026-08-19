@@ -38,7 +38,7 @@ void play_start_tune()
     play_note(E4_HZ, NOTE_MS);
     play_note(A4_HZ, NOTE_MS);
     play_note(CS5_HZ, NOTE_MS);
-    play_note(E5_HZ, NOTE_MS *2);
+    play_note(E5_HZ, NOTE_MS * 2);
 }
 
 void play_finish_tune()
@@ -75,7 +75,7 @@ void play_welcome_tune()
     play_note(A4_HZ, NOTE_MS);
 }
 
-void play_letsgo_reminder()
+void play_idle_reminder()
 {
     static uint32_t last_ms = 0;
 
@@ -88,10 +88,6 @@ void play_letsgo_reminder()
 
     last_ms = now_ms;
 
-    play_note(A4_HZ, NOTE_MS);
-    play_note(E5_HZ, NOTE_MS);
-    play_note(A4_HZ, NOTE_MS);
-    play_note(E5_HZ, NOTE_MS);
     play_note(A4_HZ, NOTE_MS);
     play_note(E5_HZ, NOTE_MS);
 }

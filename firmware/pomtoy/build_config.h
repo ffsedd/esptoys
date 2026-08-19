@@ -7,7 +7,9 @@ constexpr char DEVICE_ID[] = "POMTOY";
 
 // SYSTEM -----------------------------------------
 constexpr uint8_t CPU_FREQ_MHZ = 20; // 20-160; min 80 for wifi
+
 constexpr uint32_t STATUS_INTERVAL_MS = 2000;
+constexpr uint32_t SYSINFO_DELAY_MS = 8 * 1000;
 
 // TIMER -----------------------------------------
 constexpr uint32_t WORK_DURATION_MS = 15 * 60 * 1000;

@@ -56,13 +56,18 @@ namespace
         char remaining[8] = "00:00";
         char elapsed[8] = "00:00";
 
+        const uint32_t elapsed_ms =
+            now_ms - state.started_at_ms;
+
+        format_duration(
+            elapsed_ms,
+            elapsed,
+            sizeof(elapsed));
+
         if (state.phase != Phase::Idle)
         {
             const uint32_t duration =
                 phase_duration_ms(state.phase);
-
-            const uint32_t elapsed_ms =
-                now_ms - state.started_at_ms;
 
             const uint32_t remaining_ms =
                 elapsed_ms >= duration
@@ -73,11 +78,6 @@ namespace
                 remaining_ms,
                 remaining,
                 sizeof(remaining));
-
-            format_duration(
-                elapsed_ms,
-                elapsed,
-                sizeof(elapsed));
         }
 
         const float cpu_temperature =
