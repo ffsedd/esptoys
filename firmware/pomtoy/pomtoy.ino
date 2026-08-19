@@ -31,9 +31,6 @@ namespace
 
     AppState app = initial_app_state();
 
-    uint32_t last_status_ms = 0;
-    uint32_t last_matrix_ms = 0;
-
     bool read_button()
     {
         return digitalRead(BUTTON_PIN) == LOW;
@@ -112,11 +109,6 @@ namespace
             app.timer.phase == Phase::Break)
         {
             ++app.completed_pomodoros;
-
-            matrix_show(
-                app.completed_pomodoros,
-                0);
-
             play_finish_tune();
         }
     }
@@ -165,6 +157,7 @@ namespace
         return static_cast<uint8_t>(
             elapsed * 100UL / duration);
     }
+
 } // namespace
 
 void setup()
@@ -183,7 +176,6 @@ void setup()
     digitalWrite(GREEN_LED_PIN, LOW);
 
     matrix_init();
-    matrix_show(app.completed_pomodoros, 0);
 
     Serial.println();
     Serial.println("Pomodoro");
@@ -199,48 +191,41 @@ void setup()
     play_welcome_tune();
 }
 
-// Add a tracker near your other timing variables
-uint32_t boot_sysinfo_ms = 0;
 bool sysinfo_printed = false;
 
 void loop()
 {
     const uint32_t now_ms = millis();
 
-    // Wait for serial - Run once after 8 seconds without blocking boot
+    // Read inputs
+    const Event event =
+        read_event(now_ms);
+
+    // Evaluate / update app state
+    handle_event(
+        event,
+        now_ms);
+
+    // Write outputs
+    update_ticker(now_ms); // Play ticking sound while working
+
+    update_leds(); // Red LED = Work, Green LED = Break
+
+    matrix_update(
+        app.completed_pomodoros,
+        work_progress_percent(now_ms)); // 8x8 Matrix display
+
+    status_update(
+        app.timer,
+        app.button.stable_pressed,
+        app.completed_pomodoros); // Print status to Serial
+
+    // Print Diagnostics after Boot (wait for Serial to be ready)
     if (!sysinfo_printed && now_ms >= 8000)
     {
         sysinfo_printed = true;
         print_sysinfo();
     }
 
-    handle_event(
-        read_event(now_ms),
-        now_ms);
-
-    update_leds();
-
-    update_ticker(now_ms);
-
-    if (now_ms - last_matrix_ms >= 1000)
-    {
-        last_matrix_ms = now_ms;
-
-        matrix_show(
-            app.completed_pomodoros,
-            work_progress_percent(now_ms));
-    }
-
-    if (now_ms - last_status_ms >= 1000)
-    {
-        last_status_ms = now_ms;
-
-        print_status(
-            app.timer,
-            now_ms,
-            app.button.stable_pressed,
-            app.completed_pomodoros);
-    }
-
-    delay(1); // a little power saving? no effect at 20MHz?
+    delay(1);
 }

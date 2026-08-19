@@ -14,7 +14,6 @@ namespace
     constexpr uint8_t REG_INTENSITY = 0x0A;
 
     constexpr uint8_t MATRIX_SIZE = 8;
-    constexpr uint8_t POMO_ROWS = 7;
     constexpr uint8_t MAX_POMODOROS = 56;
 
     void send_byte(uint8_t value)
@@ -72,18 +71,6 @@ namespace
         show_matrix(EMPTY_ROWS);
     }
 
-    uint8_t completed_pattern(
-        uint16_t completed_pomodoros)
-    {
-        if (completed_pomodoros >= MAX_POMODOROS)
-        {
-            return 0xFF;
-        }
-
-        return static_cast<uint8_t>(
-            completed_pomodoros);
-    }
-
     uint8_t progress_pattern(
         uint8_t progress_percent)
     {
@@ -108,6 +95,46 @@ namespace
 
         return static_cast<uint8_t>(
             0xFFU << (8U - remaining));
+    }
+
+    void show(
+        uint16_t completed_pomodoros,
+        uint8_t work_progress_percent)
+    {
+        uint8_t rows[MATRIX_SIZE] = {
+            0x00,
+            0x00,
+            0x00,
+            0x00,
+            0x00,
+            0x00,
+            0x00,
+            0x00};
+
+        // Rows 0-6: completed pomodoros.
+        const uint16_t completed =
+            completed_pomodoros > MAX_POMODOROS
+                ? MAX_POMODOROS
+                : completed_pomodoros;
+
+        for (uint16_t index = 0; index < completed; ++index)
+        {
+            const uint8_t row =
+                static_cast<uint8_t>(index / 8);
+
+            const uint8_t column =
+                static_cast<uint8_t>(index % 8);
+
+            rows[row] |=
+                static_cast<uint8_t>(
+                    1U << column);
+        }
+
+        // Row 7: work progress countdown.
+        rows[7] =
+            progress_pattern(work_progress_percent);
+
+        show_matrix(rows);
     }
 
 } // namespace
@@ -149,42 +176,22 @@ void matrix_init()
     clear_matrix();
 }
 
-void matrix_show(
+void matrix_update(
     uint16_t completed_pomodoros,
     uint8_t work_progress_percent)
 {
-    uint8_t rows[MATRIX_SIZE] = {
-        0x00,
-        0x00,
-        0x00,
-        0x00,
-        0x00,
-        0x00,
-        0x00,
-        0x00};
+    static uint32_t last_ms = 0;
 
-    // Rows 0-6: completed pomodoros.
-    const uint16_t completed =
-        completed_pomodoros > MAX_POMODOROS
-            ? MAX_POMODOROS
-            : completed_pomodoros;
+    const uint32_t now_ms = millis();
 
-    for (uint16_t index = 0; index < completed; ++index)
+    if (now_ms - last_ms < MATRIX_INTERVAL_MS)
     {
-        const uint8_t row =
-            static_cast<uint8_t>(index / 8);
-
-        const uint8_t column =
-            static_cast<uint8_t>(index % 8);
-
-        rows[row] |=
-            static_cast<uint8_t>(
-                1U << column);
+        return;
     }
 
-    // Row 7: work progress countdown.
-    rows[7] =
-        progress_pattern(work_progress_percent);
+    last_ms = now_ms;
 
-    show_matrix(rows);
+    show(
+        completed_pomodoros,
+        work_progress_percent);
 }

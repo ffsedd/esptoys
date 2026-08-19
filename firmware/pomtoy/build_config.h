@@ -7,6 +7,7 @@ constexpr char DEVICE_ID[] = "POMTOY";
 
 // SYSTEM -----------------------------------------
 constexpr uint8_t CPU_FREQ_MHZ = 20; // 20-160; min 80 for wifi
+constexpr uint32_t STATUS_INTERVAL_MS = 2000;
 
 // TIMER -----------------------------------------
 constexpr uint32_t WORK_DURATION_MS = 15 * 60 * 1000;
@@ -29,6 +30,7 @@ constexpr uint32_t BAUDRATE = 115200;
 
 // MATRIX -----------------------------------------
 constexpr uint8_t MATRIX_INTENSITY = 0x04; // 0x00 - 0x0F
+constexpr uint32_t MATRIX_INTERVAL_MS = 1000;
 
 // BUTTON -----------------------------------------
 constexpr uint32_t BUTTON_DEBOUNCE_MS = 100;

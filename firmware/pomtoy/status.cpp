@@ -2,6 +2,8 @@
 
 #include <Arduino.h>
 
+#include "build_config.h"
+
 namespace
 {
 
@@ -44,63 +46,88 @@ namespace
             static_cast<unsigned long>(seconds));
     }
 
+    void print(
+        const TimerState &state,
+        bool button_pressed,
+        uint16_t completed_pomodoros)
+    {
+        const uint32_t now_ms = millis();
+
+        char remaining[8] = "00:00";
+        char elapsed[8] = "00:00";
+
+        if (state.phase != Phase::Idle)
+        {
+            const uint32_t duration =
+                phase_duration_ms(state.phase);
+
+            const uint32_t elapsed_ms =
+                now_ms - state.started_at_ms;
+
+            const uint32_t remaining_ms =
+                elapsed_ms >= duration
+                    ? 0
+                    : duration - elapsed_ms;
+
+            format_duration(
+                remaining_ms,
+                remaining,
+                sizeof(remaining));
+
+            format_duration(
+                elapsed_ms,
+                elapsed,
+                sizeof(elapsed));
+        }
+
+        const float cpu_temperature =
+            temperatureRead();
+
+        Serial.printf(
+            "%02lu:%02lu:%02lu  "
+            "POMO=%u  "
+            "PHASE=%-5s  "
+            "REMAIN=%s  "
+            "ELAPSED=%s  "
+            "BTN=%d  "
+            "CPU=%.1fC\n",
+            static_cast<unsigned long>(
+                (now_ms / 3600000UL) % 24),
+            static_cast<unsigned long>(
+                (now_ms / 60000UL) % 60),
+            static_cast<unsigned long>(
+                (now_ms / 1000UL) % 60),
+            static_cast<unsigned int>(
+                completed_pomodoros),
+            phase_name(state.phase),
+            remaining,
+            elapsed,
+            button_pressed ? 1 : 0,
+            cpu_temperature);
+    }
+
 } // namespace
 
-void print_status(
+void status_update(
     const TimerState &state,
-    uint32_t now_ms,
     bool button_pressed,
     uint16_t completed_pomodoros)
 {
-    char remaining[8] = "00:00";
-    char elapsed[8] = "00:00";
+    static uint32_t last_ms = UINT32_MAX;
 
-    if (state.phase != Phase::Idle)
+    const uint32_t now_ms = millis();
+
+    if (
+        last_ms != UINT32_MAX &&
+        now_ms - last_ms < STATUS_INTERVAL_MS)
     {
-        const uint32_t duration =
-            phase_duration_ms(state.phase);
-
-        const uint32_t elapsed_ms =
-            now_ms - state.started_at_ms;
-
-        const uint32_t remaining_ms =
-            elapsed_ms >= duration
-                ? 0
-                : duration - elapsed_ms;
-
-        format_duration(
-            remaining_ms,
-            remaining,
-            sizeof(remaining));
-
-        format_duration(
-            elapsed_ms,
-            elapsed,
-            sizeof(elapsed));
+        return;
     }
 
-    const float cpu_temperature =
-        temperatureRead();
+    last_ms = now_ms;
 
-    Serial.printf(
-        "%02lu:%02lu:%02lu  "
-        "POMO=%u  "
-        "PHASE=%-5s  "
-        "REMAIN=%s  "
-        "ELAPSED=%s  "
-        "BTN=%d  "
-        "CPU=%.1fC\n",
-        static_cast<unsigned long>(
-            (now_ms / 3600000UL) % 24),
-        static_cast<unsigned long>(
-            (now_ms / 60000UL) % 60),
-        static_cast<unsigned long>(
-            (now_ms / 1000UL) % 60),
-        static_cast<unsigned int>(
-            completed_pomodoros),
-        phase_name(state.phase),
-        remaining,
-        elapsed,
-        button_pressed ? 1 : 0,
-        cpu_temperature);
+    print(
+        state,
+        button_pressed,
+        completed_pomodoros);
 }
