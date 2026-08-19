@@ -220,6 +220,11 @@ void loop()
         app.button.stable_pressed,
         app.completed_pomodoros); // Print status to Serial
 
+    if (app.timer.phase == Phase::Idle)
+    {
+        play_letsgo_reminder();
+    }
+
     // Print Diagnostics after Boot (wait for Serial to be ready)
     if (!sysinfo_printed && now_ms >= 8000)
     {

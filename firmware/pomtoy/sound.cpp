@@ -6,6 +6,9 @@
 namespace
 {
 
+    constexpr uint32_t LETSGO_INTERVAL_MS =
+        5UL * 60UL * 1000UL;
+
     void play_note(
         uint16_t frequency_hz,
         uint16_t duration_ms)
@@ -29,6 +32,7 @@ void play_tick()
         TICK_FREQUENCY_HZ,
         TICK_DURATION_MS);
 }
+
 void play_start_tune()
 {
     play_note(A4_HZ, NOTE_MS);
@@ -68,4 +72,25 @@ void play_welcome_tune()
     play_note(E5_HZ, NOTE_MS);
     play_note(A4_HZ, NOTE_MS);
     play_note(A4_HZ, NOTE_MS);
+}
+
+void play_letsgo_reminder()
+{
+    static uint32_t last_ms = 0;
+
+    const uint32_t now_ms = millis();
+
+    if (now_ms - last_ms < LETSGO_INTERVAL_MS)
+    {
+        return;
+    }
+
+    last_ms = now_ms;
+
+    play_note(A4_HZ, NOTE_MS);
+    play_note(E5_HZ, NOTE_MS);
+    play_note(A4_HZ, NOTE_MS);
+    play_note(E5_HZ, NOTE_MS);
+    play_note(A4_HZ, NOTE_MS);
+    play_note(E5_HZ, NOTE_MS);
 }
