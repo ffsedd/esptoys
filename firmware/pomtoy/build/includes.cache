@@ -1,0 +1,416 @@
+[
+  {
+    "added_include_path": "/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32"
+  },
+  {
+    "added_include_path": "/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini"
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomtoy.ino.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomtoy.ino.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomtoy.ino.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomtoy.ino.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/button.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/button.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/button.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/button.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/matrix.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/matrix.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/matrix.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/matrix.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomodoro.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomodoro.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomodoro.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/pomodoro.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sound.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sound.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sound.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sound.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/status.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/status.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/status.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/status.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sysinfo.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sysinfo.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sysinfo.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/sysinfo.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  },
+  {
+    "compile": {
+      "source_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/ticker.cpp",
+      "object_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/ticker.cpp.o",
+      "depfile_path": "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/ticker.cpp.d"
+    },
+    "compile_task": {
+      "args": [
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp-rv32/2601/bin/riscv32-esp-elf-g++",
+        "-c",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/cpp_flags",
+        "-w",
+        "-Os",
+        "-Werror=return-type",
+        "-w",
+        "-x",
+        "c++",
+        "-E",
+        "-CC",
+        "-DF_CPU=160000000L",
+        "-DARDUINO=10607",
+        "-DARDUINO_NOLOGO_ESP32C3_SUPER_MINI",
+        "-DARDUINO_ARCH_ESP32",
+        "-DARDUINO_BOARD=\"NOLOGO_ESP32C3_SUPER_MINI\"",
+        "-DARDUINO_VARIANT=\"nologo_esp32c3_super_mini\"",
+        "-DARDUINO_PARTITION_default",
+        "-DARDUINO_HOST_OS=\"linux\"",
+        "-DARDUINO_FQBN=\"esp32:esp32:nologo_esp32c3_super_mini\"",
+        "-DESP32=ESP32",
+        "-DCORE_DEBUG_LEVEL=0",
+        "-DARDUINO_USB_MODE=1",
+        "-DARDUINO_USB_CDC_ON_BOOT=1",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/defines",
+        "-I/home/m/dev/esptoys/firmware/pomtoy",
+        "-iprefix",
+        "/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/include/",
+        "@/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/flags/includes",
+        "-I/mnt/wd/.arduino15/packages/esp32/tools/esp32c3-libs/3.3.8/qio_qspi/include",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/cores/esp32",
+        "-I/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8/variants/nologo_esp32c3_super_mini",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/build_opt.h",
+        "@/home/m/dev/esptoys/firmware/pomtoy/build/file_opts",
+        "/home/m/dev/esptoys/firmware/pomtoy/build/sketch/ticker.cpp",
+        "-o",
+        "/dev/null"
+      ]
+    }
+  },
+  {
+    "missing_include_h": ""
+  }
+]

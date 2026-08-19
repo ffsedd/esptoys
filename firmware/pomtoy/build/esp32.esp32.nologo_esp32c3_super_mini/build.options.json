@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..,../..",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+  "hardwareFolders": "/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8,/mnt/wd/.arduino15/packages/esp32/hardware/esp32/3.3.8",
+  "otherLibrariesFolders": "/home/m/Arduino/libraries",
+  "sketchLocation": "/home/m/dev/esptoys/firmware/pomtoy"
+}

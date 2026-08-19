@@ -12,6 +12,8 @@
 namespace
 {
 
+    constexpr uint8_t MAX_IDLE_REMINDERS = 6;
+
     struct AppState
     {
         TimerState timer;
@@ -171,7 +173,13 @@ namespace
             state.timer.phase == Phase::Idle &&
             next.timer.phase != Phase::Idle;
 
-        if (entered_idle || left_idle)
+        if (entered_idle)
+        {
+            next.timer.started_at_ms = now_ms;
+            next.idle_reminder_count = 0;
+        }
+
+        if (left_idle)
         {
             next.idle_reminder_count = 0;
         }
@@ -186,11 +194,22 @@ namespace
 
             if (reminder_count > next.idle_reminder_count)
             {
-                next.idle_reminder_count = reminder_count;
+                next.idle_reminder_count =
+                    reminder_count;
 
                 actions.idle_reminder_count =
                     static_cast<uint8_t>(
-                        reminder_count);
+                        min(
+                            reminder_count,
+                            static_cast<uint32_t>(
+                                MAX_IDLE_REMINDERS)));
+
+                Serial.printf(
+                    "IDLE reminder_count=%lu, play=%u\n",
+                    static_cast<unsigned long>(
+                        reminder_count),
+                    static_cast<unsigned>(
+                        actions.idle_reminder_count));
             }
         }
 

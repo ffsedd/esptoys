@@ -14,7 +14,8 @@ constexpr uint32_t SYSINFO_DELAY_MS = 8 * 1000;
 // TIMER -----------------------------------------
 constexpr uint32_t WORK_DURATION_MS = 15 * 60 * 1000;
 constexpr uint32_t BREAK_DURATION_MS = 5 * 60 * 1000;
-
+// constexpr uint32_t WORK_DURATION_MS = 1 * 10 * 1000;
+// constexpr uint32_t BREAK_DURATION_MS = 1 * 10 * 1000;
 // PINS -----------------------------------------
 constexpr uint8_t MATRIX_DIN_PIN = 10;
 constexpr uint8_t MATRIX_CLK_PIN = 8;

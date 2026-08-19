@@ -7,13 +7,7 @@ SKETCH       := pomtoy.ino
 PORT         := /dev/ttyACM0
 BAUDRATE     := 115200
 UPLOADSPEED  := 460800
-
 ID           ?= pomtoy
-WORK_MIN     ?= 15
-BREAK_MIN    ?= 5
-
-BUTTON_PIN   ?= 4
-RED_RED_LED_PIN      ?= 8
 
 CONFIG_FILE  := build_config.h
 
@@ -28,8 +22,7 @@ CC_JSON   := compile_commands.json
 # TARGETS
 ############################################################
 
-.PHONY: config compile upload monitor ota flash ls clean ccjson ide all
-
+.PHONY: compile upload monitor ota flash ls clean ccjson ide all
 
 ############################################################
 # COMPILE
@@ -67,6 +60,9 @@ monitor:
 ############################################################
 
 ota:
+	@test -n "$(IP)" || \
+		{ echo "ERROR: IP is required, e.g. make ota IP=192.168.1.50"; exit 1; }
+
 	@echo "Uploading OTA → $(IP)"
 	arduino-cli upload --verbose \
 		-p $(IP) \
@@ -79,9 +75,7 @@ ota:
 
 flash: compile upload
 	@sleep 1
-	arduino-cli monitor \
-		-p $(PORT) \
-		-c baudrate=$(BAUDRATE)
+	$(MAKE) monitor
 
 ############################################################
 # BOARD LIST

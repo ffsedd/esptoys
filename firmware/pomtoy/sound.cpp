@@ -1,4 +1,3 @@
-#include <Arduino.h>
 
 #include "build_config.h"
 #include "sound.h"
@@ -77,17 +76,6 @@ void play_welcome_tune()
 
 void play_idle_reminder()
 {
-    static uint32_t last_ms = 0;
-
-    const uint32_t now_ms = millis();
-
-    if (now_ms - last_ms < LETSGO_INTERVAL_MS)
-    {
-        return;
-    }
-
-    last_ms = now_ms;
-
     play_note(A4_HZ, NOTE_MS);
     play_note(E5_HZ, NOTE_MS);
 }
