@@ -35,9 +35,10 @@ void play_tick()
 
 void play_start_tune()
 {
+    play_note(E4_HZ, NOTE_MS);
     play_note(A4_HZ, NOTE_MS);
-    play_note(A4_HZ, NOTE_MS);
-    play_note(A4_HZ, NOTE_MS);
+    play_note(CS5_HZ, NOTE_MS);
+    play_note(E5_HZ, NOTE_MS *2);
 }
 
 void play_finish_tune()

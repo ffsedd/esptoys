@@ -46,6 +46,7 @@ constexpr uint16_t F4_HZ = 349;
 constexpr uint16_t G4_HZ = 392;
 constexpr uint16_t A4_HZ = 440;
 constexpr uint16_t CS5_HZ = 554;
+constexpr uint16_t CS6_HZ = 1108;
 constexpr uint16_t E5_HZ = 659;
 constexpr uint16_t A5_HZ = 880;
 
