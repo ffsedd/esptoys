@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <esp_sleep.h>
 
 #include "build_config.h"
 #include "button.h"
@@ -12,8 +13,6 @@
 namespace
 {
 
-    constexpr uint8_t MAX_IDLE_REMINDERS = 6;
-
     struct AppState
     {
         TimerState timer;
@@ -21,11 +20,13 @@ namespace
         TickerState ticker;
         uint16_t completed_pomodoros;
         uint32_t idle_reminder_count;
+        uint32_t pir_low_since_ms;
+        bool pir_active;
     };
-
     struct Inputs
     {
         ButtonState button;
+        bool pir_active;
         bool timeout;
     };
 
@@ -36,6 +37,7 @@ namespace
         bool play_finish_tune;
         uint8_t idle_reminder_count;
         bool play_tick;
+        bool deep_sleep;
     };
 
     struct Evaluation
@@ -51,7 +53,9 @@ namespace
             .button = initial_button_state(),
             .ticker = initial_ticker_state(),
             .completed_pomodoros = 0,
-            .idle_reminder_count = 0};
+            .idle_reminder_count = 0,
+            .pir_low_since_ms = now_ms,
+            .pir_active = false};
 
         state.timer.started_at_ms = now_ms;
 
@@ -67,6 +71,11 @@ namespace
         return digitalRead(BUTTON_PIN) == LOW;
     }
 
+    bool read_pir()
+    {
+        return digitalRead(PIR_PIN) == HIGH;
+    }
+
     Inputs read_inputs(
         const AppState &state,
         uint32_t now_ms)
@@ -79,6 +88,7 @@ namespace
 
         return {
             .button = button,
+            .pir_active = read_pir(),
             .timeout = is_finished(
                 state.timer,
                 now_ms)};
@@ -117,6 +127,7 @@ namespace
         Actions actions{};
 
         next.button = inputs.button;
+        next.pir_active = inputs.pir_active;
 
         Event event = Event::None;
 
@@ -213,6 +224,30 @@ namespace
             }
         }
 
+        /*
+         * PIR sleep timer.
+         *
+         * HIGH = motion detected -> reset timer.
+         * LOW  = no motion -> count duration.
+         *
+         * Sleep is only allowed while the application is idle.
+         */
+        if (
+            next.timer.phase == Phase::Idle &&
+            inputs.pir_active)
+        {
+            next.pir_low_since_ms = now_ms;
+        }
+
+        if (
+            next.timer.phase == Phase::Idle &&
+            !inputs.pir_active &&
+            now_ms - next.pir_low_since_ms >=
+                PIR_SLEEP_DELAY_MS)
+        {
+            actions.deep_sleep = true;
+        }
+
         const bool ticker_active =
             next.timer.phase == Phase::Work;
 
@@ -262,6 +297,16 @@ namespace
         {
             play_tick();
         }
+
+        if (actions.deep_sleep)
+        {
+            Serial.println(
+                "PIR inactive for 10 minutes -> deep sleep");
+
+            Serial.flush();
+
+            esp_deep_sleep_start();
+        }
     }
 
     void write_outputs(
@@ -291,6 +336,7 @@ namespace
         status_update(
             state.timer,
             state.button.stable_pressed,
+            state.pir_active,
             state.completed_pomodoros);
     }
 
@@ -304,6 +350,12 @@ void setup()
     delay(300);
 
     pinMode(BUTTON_PIN, INPUT_PULLUP);
+    pinMode(PIR_PIN, INPUT);
+
+    esp_deep_sleep_enable_gpio_wakeup(
+        1ULL << PIR_PIN,
+        ESP_GPIO_WAKEUP_GPIO_HIGH);
+
     pinMode(RED_LED_PIN, OUTPUT);
     pinMode(GREEN_LED_PIN, OUTPUT);
     pinMode(BUZZER_PIN, OUTPUT);
@@ -324,6 +376,13 @@ void setup()
     Serial.print("Debounce: ");
     Serial.print(BUTTON_DEBOUNCE_MS);
     Serial.println(" ms");
+
+    Serial.print("PIR pin: ");
+    Serial.println(PIR_PIN);
+
+    Serial.print("PIR sleep delay: ");
+    Serial.print(PIR_SLEEP_DELAY_MS / 60000UL);
+    Serial.println(" min");
 
     Serial.println(
         "------------------- System Ready -------------------");

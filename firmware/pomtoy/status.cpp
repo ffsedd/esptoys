@@ -1,8 +1,6 @@
 #include "status.h"
-
-#include <Arduino.h>
-
 #include "build_config.h"
+#include <Arduino.h>
 
 namespace
 {
@@ -49,6 +47,7 @@ namespace
     void print(
         const TimerState &state,
         bool button_pressed,
+        bool pir_active,
         uint16_t completed_pomodoros)
     {
         const uint32_t now_ms = millis();
@@ -58,11 +57,6 @@ namespace
 
         const uint32_t elapsed_ms =
             now_ms - state.started_at_ms;
-
-        format_duration(
-            elapsed_ms,
-            elapsed,
-            sizeof(elapsed));
 
         if (state.phase != Phase::Idle)
         {
@@ -78,6 +72,18 @@ namespace
                 remaining_ms,
                 remaining,
                 sizeof(remaining));
+
+            format_duration(
+                elapsed_ms,
+                elapsed,
+                sizeof(elapsed));
+        }
+        else
+        {
+            format_duration(
+                elapsed_ms,
+                elapsed,
+                sizeof(elapsed));
         }
 
         const float cpu_temperature =
@@ -90,6 +96,7 @@ namespace
             "REMAIN=%s  "
             "ELAPSED=%s  "
             "BTN=%d  "
+            "PIR=%d  "
             "CPU=%.1fC\n",
             static_cast<unsigned long>(
                 (now_ms / 3600000UL) % 24),
@@ -103,6 +110,7 @@ namespace
             remaining,
             elapsed,
             button_pressed ? 1 : 0,
+            pir_active ? 1 : 0,
             cpu_temperature);
     }
 
@@ -111,6 +119,7 @@ namespace
 void status_update(
     const TimerState &state,
     bool button_pressed,
+    bool pir_active,
     uint16_t completed_pomodoros)
 {
     static uint32_t last_ms = UINT32_MAX;
@@ -129,5 +138,6 @@ void status_update(
     print(
         state,
         button_pressed,
+        pir_active,
         completed_pomodoros);
 }

@@ -16,6 +16,7 @@ constexpr uint32_t WORK_DURATION_MS = 15 * 60 * 1000;
 constexpr uint32_t BREAK_DURATION_MS = 5 * 60 * 1000;
 // constexpr uint32_t WORK_DURATION_MS = 1 * 10 * 1000;
 // constexpr uint32_t BREAK_DURATION_MS = 1 * 10 * 1000;
+
 // PINS -----------------------------------------
 constexpr uint8_t MATRIX_DIN_PIN = 10;
 constexpr uint8_t MATRIX_CLK_PIN = 8;
@@ -27,7 +28,7 @@ constexpr uint8_t BUZZER_PIN = 1;
 
 constexpr uint8_t RED_LED_PIN = 5;
 constexpr uint8_t GREEN_LED_PIN = 6;
-
+constexpr uint8_t PIR_PIN = 3;
 // SERIAL -----------------------------------------
 constexpr uint32_t BAUDRATE = 115200;
 
@@ -55,3 +56,9 @@ constexpr uint16_t A5_HZ = 880;
 
 constexpr uint16_t NOTE_MS = 120;
 constexpr uint16_t PAUSE_MS = 30;
+
+constexpr uint8_t MAX_IDLE_REMINDERS = 6;
+
+// PIR -----------------------------------------
+
+constexpr uint32_t PIR_SLEEP_DELAY_MS = 1 * 10 * 1000;
