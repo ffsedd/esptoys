@@ -12,14 +12,8 @@ namespace
         uint16_t frequency_hz,
         uint16_t duration_ms)
     {
-        tone(
-            BUZZER_PIN,
-            frequency_hz,
-            duration_ms);
-
-        delay(
-            duration_ms +
-            PAUSE_MS);
+        tone(BUZZER_PIN, frequency_hz, duration_ms);
+        delay(duration_ms + PAUSE_MS);
     }
 
 } // namespace

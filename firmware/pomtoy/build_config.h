@@ -54,10 +54,10 @@ constexpr uint16_t CS6_HZ = 1108;
 constexpr uint16_t E5_HZ = 659;
 constexpr uint16_t A5_HZ = 880;
 
-constexpr uint16_t NOTE_MS = 120;
-constexpr uint16_t PAUSE_MS = 30;
+constexpr uint16_t NOTE_MS = 100;
+constexpr uint16_t PAUSE_MS = 15;
 
-constexpr uint8_t MAX_IDLE_REMINDERS = 6;
+constexpr uint8_t MAX_IDLE_REMINDERS = 3;
 
 // PIR -----------------------------------------
 
